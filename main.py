@@ -2,7 +2,10 @@
 books = []
 
 def add_book(title, author):
-    books.append({"title": title, "author": author})
+    if not title.strip() or not author.strip():
+        print("Ошибка: название и автор не могут быть пустыми.")
+        return
+    books.append({"title": title.strip(), "author": author.strip()})
     print(f"Книга '{title}' добавлена.")
 
 def list_books():
